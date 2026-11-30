@@ -11,7 +11,7 @@ namespace APIVerve.API.WorldwideEarthquakes
     public class WorldwideEarthquakesQueryOptions
     {
         /// <summary>
-        /// Time window: hour (the past hour) or day (the past 24 hours)
+        /// Time window: hour (the past hour), day (the past 24 hours) or week (the past 7 days, refreshed every 3 hours)
         /// </summary>
         [JsonProperty("period")]
         public string Period { get; set; }
@@ -35,7 +35,7 @@ namespace APIVerve.API.WorldwideEarthquakes
         public double? Lon { get; set; }
 
         /// <summary>
-        /// Search radius in kilometers around lat/lon
+        /// Search radius in kilometers around lat/lon. Outside the US the source lists mostly M4-4.5 and larger quakes, so a small radius there can return none even when smaller quakes were felt
         /// </summary>
         [JsonProperty("radius")]
         public double? Radius { get; set; }
