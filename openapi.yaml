@@ -33,7 +33,9 @@ paths:
           schema:
             type: string
           required: false
-          description: 'Time window: hour (the past hour) or day (the past 24 hours)'
+          description: >-
+            Time window: hour (the past hour), day (the past 24 hours) or week
+            (the past 7 days, refreshed every 3 hours)
           example: day
         - name: minMagnitude
           in: query
@@ -64,7 +66,10 @@ paths:
           schema:
             type: number
           required: false
-          description: Search radius in kilometers around lat/lon
+          description: >-
+            Search radius in kilometers around lat/lon. Outside the US the
+            source lists mostly M4-4.5 and larger quakes, so a small radius
+            there can return none even when smaller quakes were felt
           example: 250
         - name: daily
           in: query
